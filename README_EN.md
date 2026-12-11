@@ -22,9 +22,11 @@
 ## 📖 Overview
 
 An interactive companion checklist for the **DOTA 2 Dark Carnival · Midway of Madness** co-op PvE mode:
-- All **29 Heroes** with their exact antique item pools
-- All **22 Pool Antiques** + **7 Low-Tier Craftable Antiques**
+- All **31 Heroes** with their exact antique item pools
+- All **25 Pool Antiques** + **6 Low-Tier Craftable Antiques**
 - Full multi-level vertical crafting trees, recipe scroll costs, stats, and active/passive descriptions
+
+> Data updated for the **December 2026 game update (version 7026)**: adds 4 new antiques (**Apex, Arcanist's Armor, Vermillion Robe, Vindicator's Axe**) and 2 new heroes, marked with a "新" (New) badge.
 
 ---
 
@@ -32,12 +34,14 @@ An interactive companion checklist for the **DOTA 2 Dark Carnival · Midway of M
 
 ### 1. Antiques View (`古董页`) — Recipes, Checklist & Pinning
 - **Track Crafted Antiques**: Click `○ 未合成` on any antique card to mark it `✓ 已合成`. Overall progress and every hero's remaining count update in real time.
+- **Achievement Progress**: The header shows `成就已合成 X / 22` using the in-game achievement rule (Vambrace counts too), plus how many you still need.
 - **Pin Targets**: Click `📌 置顶` to keep target antiques at the top, then switch to the Heroes View to instantly filter which heroes can roll them.
 - **Interactive Vertical Recipes**:
   - Recipes display as clean aligned icons—**hover over any icon** to see its name and gold cost.
   - For multi-branch recipes (e.g., Trident, Trickster Cloak), **click any craftable parent icon** in the row to switch the vertical breakdown directly underneath it.
+  - When a recipe needs a crafted intermediate item first (e.g., Apex requires Vambrace), **click the small buttons inside the recipe** to switch how that intermediate item is built; each route remembers your choice.
 - **Jump to Heroes**: Click any hero portrait under an antique to jump straight to that hero's pool.
-- **Search & Filter**: Search by antique name, component, hero name, or effect; toggle `含低阶古董` for the 7 low-tier craftables or sort by rarity / gold cost.
+- **Search & Filter**: Search by antique name, component, hero name, or effect; toggle `含低阶古董` for the 6 low-tier craftables or sort by rarity / gold cost.
 
 ### 2. Heroes View (`英雄页`) — Pick the Best Hero for Your Next Run
 - Sorted by **most uncrafted antiques remaining** (`最能补图鉴`) by default so you can see at a glance which hero covers the most missing antiques.
@@ -53,5 +57,5 @@ An interactive companion checklist for the **DOTA 2 Dark Carnival · Midway of M
 ## 💾 Offline Single-File Usage (Optional)
 
 Want to use it offline or share directly in chat?
-- Download [`index.html`](./index.html) from this repository (~670 KB with all 169 icons and data embedded).
+- Download [`index.html`](./index.html) from this repository (~707 KB with all 183 icons and data embedded).
 - **Double-click `index.html`** to open it in any browser—works 100% offline.
