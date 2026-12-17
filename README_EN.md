@@ -1,6 +1,6 @@
 <div align="center">
 
-# DOTA 2 Midway of Madness · Antiques & Hero Pool Tracker
+# DOTA 2 Midway of Madness · Hero Pool & Build Guide
 
 [![简体中文](https://img.shields.io/badge/语言-简体中文-253345?style=for-the-badge)](./README.md)
 [![English](https://img.shields.io/badge/Language-English-d8b26a?style=for-the-badge)](./README_EN.md)
@@ -13,7 +13,7 @@
 
 **Live URL:** https://johnnyclaudech.github.io/dota2-midway-antiques/
 
-> **Just open the link and start tracking!** Works on desktop and mobile browsers. Your crafted checkmarks, pins, filters, and presets are **auto-saved locally in your own browser**—refreshing won't lose anything, and every player's progress stays completely independent.
+> **Just open the link and play!** Works on desktop and mobile browsers. Your owned/N5/collection marks, pins, souvenir picks, filters, and presets are **auto-saved locally in your own browser** (or synced to `state.json` when running the local `server.py`), so refreshing never loses progress.
 
 </div>
 
@@ -21,41 +21,65 @@
 
 ## 📖 Overview
 
-An interactive companion checklist for the **DOTA 2 Dark Carnival · Midway of Madness** co-op PvE mode:
-- All **31 Heroes** with their exact antique item pools
-- All **25 Pool Antiques** + **6 Low-Tier Craftable Antiques**
-- Full multi-level vertical crafting trees, recipe scroll costs, stats, and active/passive descriptions
+An interactive companion guide for the **DOTA 2 Dark Carnival · Midway of Madness** co-op PvE mode:
 
-> Data updated for the **December 2026 game update (version 7026)**: adds 4 new antiques (**Apex, Arcanist's Armor, Vermillion Robe, Vindicator's Axe**) and 2 new heroes, marked with a "新" (New) badge.
+- **31 Heroes**, each with an independent antique pool and souvenir main/extra pool
+- **25 pool antiques + 6 low-tier antiques** with full multi-level recipes, scroll costs, stats, and effects
+- **186 souvenirs (184 obtainable)** with effects, stats, and tier-coloured augment affixes
+- **Difficulty 5+ recommendations** aggregated from **1,753 public D5+ winning builds**
 
----
-
-## 🎮 How to Use
-
-### 1. Antiques View (`古董页`) — Recipes, Checklist & Pinning
-- **Track Crafted Antiques**: Click `○ 未合成` on any antique card to mark it `✓ 已合成`. Overall progress and every hero's remaining count update in real time.
-- **Achievement Progress**: The header shows `成就已合成 X / 22` using the in-game achievement rule (Vambrace counts too), plus how many you still need.
-- **Pin Targets**: Click `📌 置顶` to keep target antiques at the top, then switch to the Heroes View to instantly filter which heroes can roll them.
-- **Interactive Vertical Recipes**:
-  - Recipes display as clean aligned icons—**hover over any icon** to see its name and gold cost.
-  - For multi-branch recipes (e.g., Trident, Trickster Cloak), **click any craftable parent icon** in the row to switch the vertical breakdown directly underneath it.
-  - When a recipe needs a crafted intermediate item first (e.g., Apex requires Vambrace), **click the small buttons inside the recipe** to switch how that intermediate item is built; each route remembers your choice.
-- **Jump to Heroes**: Click any hero portrait under an antique to jump straight to that hero's pool.
-- **Search & Filter**: Search by antique name, component, hero name, or effect; toggle `含低阶古董` for the 6 low-tier craftables or sort by rarity / gold cost.
-
-### 2. Heroes View (`英雄页`) — Pick the Best Hero for Your Next Run
-- Sorted by **most uncrafted antiques remaining** (`最能补图鉴`) by default so you can see at a glance which hero covers the most missing antiques.
-- Filter by **`含置顶古董`** (contains pinned antiques), **`还有未合成`** (still has uncrafted), primary attribute, or unlock requirement.
-- **Click any antique tile** inside a hero card to open its full recipe & stats modal, with a quick `在古董页定位 ↗` button at the top right.
-
-### 3. Auto-Save & Config Presets
-- Every checkmark, pin, view mode, and filter is **saved automatically** in your browser.
-- Click **`配置与保存`** in the top-right to save/load multiple named presets, copy/paste JSON backups across devices, or reset progress with two-step confirmation.
+> Base data version **7026 (2026-12-10)**; high-difficulty aggregates snapshot as of **2026-12-17**. Unofficial fan-made tool.
 
 ---
 
-## 💾 Offline Single-File Usage (Optional)
+## 🎮 Features
 
-Want to use it offline or share directly in chat?
-- Download [`index.html`](./index.html) from this repository (~707 KB with all 183 icons and data embedded).
-- **Double-click `index.html`** to open it in any browser—works 100% offline.
+### Top · Collection Bar
+- **Heroes Owned X / 31** (free heroes are owned by default; paid heroes can be marked Owned / Locked)
+- **Heroes Cleared N5 X / 31**
+- **Antiques Crafted X / 22** (achievement rule)
+- **Souvenirs Collected X / 184**
+
+### Left · Hero List
+- Search (Chinese/English names, antiques, souvenirs), attribute filter, sorting, **only show not-yet-cleared N5**
+- Each entry shows only “souvenirs uncollected N”; cleared heroes show an `N5` badge
+- Search, filters, and sort state are saved automatically
+
+### Right · Recommendations (high-difficulty aggregates)
+- **Build recommendation**: 10-item priority list aggregated from D5+ public winning builds — **top 6 core + next 4 alternates**, with rounded pick rates; tie-broken by large-sample clear performance
+- **Filter by souvenir (multi-select)**: top 10 souvenirs by D5+ pick rate; select multiple souvenirs to aggregate builds containing all selected souvenirs with at least 3 samples; low-sample combos fall back to the hero’s general build with a notice; **Default** clears all selections
+- **Current souvenir recommended combo**: shown above Core Augments (community tier-list pair / 3M T0·T1 pair / D5+ co-occurrence partner)
+- **Core Augments**: top 8 by D5+ winning-build pick rate with percentages
+- **Souvenir Combos**: 3M-match T0/T1 double-souvenir combos for 20 heroes; fallback aggregated D5+ combos for the rest
+- Wide screens (≥1400px): 4-column build grid on the left + souvenir combos on the right; desktop minimum 1024×640; single-column mobile layout
+
+### Right · Obtainable Pools (hero-specific)
+- **Antique pool**: click for full recipe/effects; `✓` crafted mark; `📌` pin (independent per hero, gold highlight)
+- **Souvenir pool**: Main / Extra tabs; collected and pinned marks (independent per hero); tier table button (T0 / T1 / T2 / T3 / Trap) next to the tabs
+- Optional low-tier antique toggle; click any souvenir for full effects, augments, and tier badge
+
+### Auto-Save & Presets
+- All selections auto-save: selected hero, ownership, N5 clears, crafted/pinned antiques, collected/pinned souvenirs, souvenir multi-select, filters/sort, tabs, low-tier toggle, etc.
+- Top-right **Config & Save**: multiple named presets, copy/paste JSON backup/restore, two-step progress reset
+
+---
+
+## 💾 Offline Single File (Optional)
+
+- Download [`index.html`](./index.html) from the repo root (~**2.3 MB**, with all CSS/JS/data and **409 local icons** embedded)
+- **Double-click to open** in any browser — works 100% offline
+
+Local source mode (optional, enables `state.json` mirroring):
+
+```powershell
+python server.py
+# Open http://127.0.0.1:8765/
+```
+
+---
+
+## 📌 Notes
+
+- Recommendations are off-line aggregates of public community data (Midway of Madness public build library, Onyu1551, JOA0O, lightyoruichi, daggeapo, smilewithakash) for reference only.
+- Base antique/souvenir/hero data and icons come from miluantujian.com.
+- No server-side collection: personal progress stays in your own browser by default.
