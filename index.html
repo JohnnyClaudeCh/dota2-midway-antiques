@@ -172,6 +172,18 @@ button {
 
 .collection-panel {
   padding: 9px 14px;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.collection-panel:hover {
+  border-color: var(--gold-border);
+  background: rgba(21, 31, 44, 0.95);
+}
+
+.collection-panel:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
 .progress-stats.collection-stats {
@@ -2388,6 +2400,205 @@ button {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Collection manager modal */
+.modal-backdrop.is-collection .modal-dialog {
+  max-width: 940px;
+}
+
+.collection-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.collection-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.collection-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-chip);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.14s;
+}
+
+.collection-tab:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.collection-tab.is-active {
+  border-color: var(--gold-border);
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.collection-tab-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.collection-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.collection-search {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-chip);
+  color: var(--text);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.collection-search:focus {
+  border-color: var(--gold-border);
+}
+
+.collection-hint {
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 7px;
+  align-content: start;
+}
+
+.collection-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-chip);
+  color: var(--text);
+  text-align: left;
+  transition: border-color 0.14s, background 0.14s;
+}
+
+.collection-item:hover {
+  border-color: var(--border-strong);
+  background: #162232;
+}
+
+.collection-item.is-done {
+  border-color: var(--emerald-border);
+  background: rgba(57, 211, 135, 0.08);
+}
+
+.collection-item.is-locked,
+.collection-item:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.collection-item:disabled:hover {
+  border-color: var(--emerald-border);
+  background: rgba(57, 211, 135, 0.08);
+}
+
+.collection-item-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #0a0f15;
+  flex-shrink: 0;
+}
+
+.collection-item-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.collection-item-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collection-switch {
+  position: relative;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 17px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #223041;
+  transition: all 0.14s;
+}
+
+.collection-switch::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #9eb0c4;
+  transition: transform 0.14s, background 0.14s;
+}
+
+.collection-item.is-done .collection-switch {
+  border-color: var(--emerald-border);
+  background: var(--emerald-soft);
+}
+
+.collection-item.is-done .collection-switch::after {
+  transform: translateX(13px);
+  background: var(--emerald);
+}
+
+.collection-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 24px 0;
+}
+
+@media (max-width: 640px) {
+  .collection-tabs .collection-tab {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+  }
+
+  .collection-grid {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  }
+}
+
 /* Like / star prompt modal */
 .like-backdrop {
   position: fixed;
@@ -3129,7 +3340,7 @@ button {
             <h1 class="brand-title">英雄池 &amp; 推荐对照手册</h1>
           </div>
 
-          <div class="progress-panel collection-panel" aria-label="成就收集栏">
+          <div class="progress-panel collection-panel" id="collectionPanel" role="button" tabindex="0" data-action="open-collection-modal" aria-label="成就收集栏，点击管理收集进度" title="点击管理成就收集进度">
             <div class="progress-stats collection-stats">
               <div class="progress-stat">
                 <span class="stat-label">英雄 · 已拥有</span>
@@ -3428,6 +3639,8 @@ window.MIDWAY_ANTIQUES_DATA = {"meta":{"title":"迷乱奇境 · 英雄池与推�
 
   let state = loadLocalState();
   let currentModal = null;
+  let collectionTab = 'owned';
+  let collectionQuery = '';
   let toastTimer = null;
   let serverSyncTimer = null;
   let serverAvailable = IS_LOCAL_SERVER;
@@ -4900,10 +5113,155 @@ window.MIDWAY_ANTIQUES_DATA = {"meta":{"title":"迷乱奇境 · 英雄池与推�
     document.getElementById('modalBackdrop').hidden = false;
   }
 
+  const COLLECTION_TABS = [
+    ['owned', '英雄 · 已拥有'],
+    ['n5', '英雄 · 已过N5'],
+    ['crafted', '古董 · 已合成'],
+    ['souvenirs', '纪念品 · 已收集'],
+  ];
+
+  function collectionTabCountText(tab) {
+    if (tab === 'owned') return `${state.purchasedHeroes.length} / ${DATA.heroes.length}`;
+    if (tab === 'n5') return `${state.n5ClearedHeroes.length} / ${DATA.heroes.length}`;
+    if (tab === 'crafted') {
+      const done = ACHIEVEMENT_ANTIQUES.filter((item) => isCrafted(item.id)).length;
+      return `${Math.min(done, ACHIEVEMENT_TARGET)} / ${ACHIEVEMENT_TARGET}`;
+    }
+    const done = OBTAINABLE_SOUVENIRS.filter((sv) => isSouvenirCollected(sv.id)).length;
+    return `${done} / ${OBTAINABLE_SOUVENIRS.length}`;
+  }
+
+  function getCollectionEntries(tab) {
+    if (tab === 'owned' || tab === 'n5') {
+      return DATA.heroes.map((hero) => {
+        const isFree = Boolean(hero.unlock && hero.unlock.type === 'free');
+        const done = tab === 'owned' ? isHeroPurchased(hero.id) || isFree : isHeroN5Cleared(hero.id);
+        return {
+          kind: tab === 'owned' ? 'hero-owned' : 'hero-n5',
+          id: hero.id,
+          name: hero.name,
+          icon: hero.icon,
+          done,
+          locked: tab === 'owned' && isFree,
+          title: tab === 'owned' && isFree ? '初始免费英雄，默认拥有' : '',
+        };
+      });
+    }
+    if (tab === 'crafted') {
+      return ACHIEVEMENT_ANTIQUES.map((item) => ({
+        kind: 'antique',
+        id: item.id,
+        name: item.name,
+        icon: item.icon,
+        done: isCrafted(item.id),
+        locked: false,
+        title: item.tier === 'low' ? '低阶过渡古董（计入成就）' : '',
+      }));
+    }
+    return OBTAINABLE_SOUVENIRS.map((sv) => ({
+      kind: 'souvenir',
+      id: sv.id,
+      name: sv.name,
+      icon: sv.icon,
+      done: isSouvenirCollected(sv.id),
+      locked: false,
+      title: '',
+    }));
+  }
+
+  function renderCollectionGrid() {
+    const grid = document.getElementById('collectionGrid');
+    if (!grid) return;
+    const q = collectionQuery.trim().toLowerCase();
+    const entries = getCollectionEntries(collectionTab).filter((entry) => !q || entry.name.toLowerCase().includes(q));
+    grid.innerHTML = entries.length
+      ? entries
+          .map(
+            (entry) => `
+          <button type="button" class="collection-item ${entry.done ? 'is-done' : ''} ${entry.locked ? 'is-locked' : ''}" data-action="toggle-collection" data-kind="${entry.kind}" data-id="${esc(entry.id)}" role="switch" aria-checked="${entry.done}" title="${esc(entry.title || (entry.done ? '点击取消完成标记' : '点击标记为已完成'))}" ${entry.locked ? 'disabled' : ''}>
+            <span class="collection-item-icon"><img src="${esc(entry.icon)}" alt="" loading="lazy" /></span>
+            <span class="collection-item-name">${esc(entry.name)}</span>
+            <span class="collection-switch" aria-hidden="true"></span>
+          </button>`
+          )
+          .join('')
+      : '<p class="muted-line collection-empty">没有匹配的项目</p>';
+  }
+
+  function renderCollectionModalBody() {
+    const tabsHtml = COLLECTION_TABS.map(
+      ([key, label]) => `
+        <button type="button" class="collection-tab ${collectionTab === key ? 'is-active' : ''}" data-action="switch-collection-tab" data-tab="${key}" role="tab" aria-selected="${collectionTab === key}">
+          <span>${label}</span>
+          <span class="collection-tab-count" data-tab-count="${key}">${collectionTabCountText(key)}</span>
+        </button>`
+    ).join('');
+    const hint =
+      collectionTab === 'crafted'
+        ? '成就目标 22 件，以下 26 件均可计入（含臂甲）'
+        : collectionTab === 'owned'
+          ? '点击开关切换拥有状态（免费英雄默认拥有）'
+          : '点击卡片开关切换是否完成';
+    document.getElementById('modalTitle').textContent = '成就收集管理';
+    document.getElementById('modalBody').innerHTML = `
+      <div class="collection-modal">
+        <div class="collection-tabs" role="tablist" aria-label="收集分类">${tabsHtml}</div>
+        <div class="collection-toolbar">
+          <input type="text" id="collectionSearch" class="collection-search" placeholder="搜索英雄 / 古董 / 纪念品名称…" value="${esc(collectionQuery)}" autocomplete="off" aria-label="搜索收集项" />
+          <span class="collection-hint">${hint}</span>
+        </div>
+        <div class="collection-grid" id="collectionGrid"></div>
+      </div>
+    `;
+    renderCollectionGrid();
+  }
+
+  function openCollectionModal(tab) {
+    currentModal = { type: 'collection' };
+    if (tab && COLLECTION_TABS.some(([key]) => key === tab)) collectionTab = tab;
+    collectionQuery = '';
+    document.getElementById('modalBackdrop').classList.add('is-collection');
+    renderCollectionModalBody();
+    document.getElementById('modalBody').scrollTop = 0;
+    document.getElementById('modalBackdrop').hidden = false;
+  }
+
+  function updateCollectionModalMeta() {
+    if (!currentModal || currentModal.type !== 'collection') return;
+    document.querySelectorAll('#modalBody [data-tab-count]').forEach((el) => {
+      el.textContent = collectionTabCountText(el.dataset.tabCount);
+    });
+  }
+
+  function toggleCollectionItem(btn) {
+    const kind = btn.dataset.kind;
+    const id = btn.dataset.id;
+    if (!id) return;
+    if (kind === 'hero-owned') toggleHeroPurchased(id);
+    else if (kind === 'hero-n5') toggleHeroN5Cleared(id);
+    else if (kind === 'antique') toggleCrafted(id);
+    else if (kind === 'souvenir') toggleSouvenirCollected(id);
+    else return;
+    const done =
+      kind === 'hero-owned'
+        ? isHeroPurchased(id)
+        : kind === 'hero-n5'
+          ? isHeroN5Cleared(id)
+          : kind === 'antique'
+            ? isCrafted(id)
+            : isSouvenirCollected(id);
+    btn.classList.toggle('is-done', done);
+    btn.setAttribute('aria-checked', String(done));
+    btn.title = done ? '点击取消完成标记' : '点击标记为已完成';
+    updateCollectionModalMeta();
+  }
+
   function closeModal() {
     currentModal = null;
     pendingResetConfirm = false;
-    document.getElementById('modalBackdrop').hidden = true;
+    const backdrop = document.getElementById('modalBackdrop');
+    backdrop.hidden = true;
+    backdrop.classList.remove('is-collection');
   }
 
   function renderAll() {
@@ -4939,6 +5297,18 @@ window.MIDWAY_ANTIQUES_DATA = {"meta":{"title":"迷乱奇境 · 英雄池与推�
       toggleHeroN5Cleared(id);
     } else if (action === 'toggle-hero-purchased') {
       toggleHeroPurchased(id);
+    } else if (action === 'open-collection-modal') {
+      openCollectionModal();
+    } else if (action === 'switch-collection-tab') {
+      const tab = btn.dataset.tab;
+      if (COLLECTION_TABS.some(([key]) => key === tab)) {
+        collectionTab = tab;
+        collectionQuery = '';
+        renderCollectionModalBody();
+        document.getElementById('modalBody').scrollTop = 0;
+      }
+    } else if (action === 'toggle-collection') {
+      toggleCollectionItem(btn);
     } else if (action === 'pin-antique') {
       togglePinAntique(id);
     } else if (action === 'toggle-crafted') {
@@ -5106,6 +5476,12 @@ window.MIDWAY_ANTIQUES_DATA = {"meta":{"title":"迷乱奇境 · 英雄池与推�
   document.addEventListener('click', handleActionClick);
 
   document.addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'collectionSearch') {
+      collectionQuery = e.target.value;
+      renderCollectionGrid();
+      document.getElementById('modalBody').scrollTop = 0;
+      return;
+    }
     if (e.target && e.target.id === 'heroSearch') {
       state.heroList.q = e.target.value;
       const clearBtn = document.getElementById('clearHeroSearch');
@@ -5135,6 +5511,10 @@ window.MIDWAY_ANTIQUES_DATA = {"meta":{"title":"迷乱奇境 · 英雄池与推�
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && currentModal) closeModal();
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.id === 'collectionPanel') {
+      e.preventDefault();
+      openCollectionModal();
+    }
   });
 
   let compactLayout = window.innerWidth <= 860;
