@@ -66,7 +66,7 @@ An interactive companion guide for the **DOTA 2 Dark Carnival · Midway of Madne
 
 ## 💾 Offline Single File (Optional)
 
-- Download [`index.html`](./index.html) from the repo root (~**2.5 MB**, with all CSS/JS/data, **409 local icons**, and the star-guide image embedded)
+- Download [`index.html`](./index.html) from the repo root (~**2.6 MB**, with all CSS/JS/data, **424 local icons**, and the star-guide image embedded)
 - **Double-click to open** in any browser — works 100% offline
 
 Local source mode (optional, enables `state.json` mirroring):
