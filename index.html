@@ -5186,7 +5186,11 @@ window.MIDWAY_ANTIQUES_DATA = {"meta":{"title":"迷乱奇境 · 英雄池与推�
     const grid = document.getElementById('collectionGrid');
     if (!grid) return;
     const q = collectionQuery.trim().toLowerCase();
-    const entries = getCollectionEntries(collectionTab).filter((entry) => !q || entry.name.toLowerCase().includes(q));
+    const entries = getCollectionEntries(collectionTab)
+      .map((entry, idx) => ({ entry, idx }))
+      .filter(({ entry }) => !q || entry.name.toLowerCase().includes(q))
+      .sort((a, b) => Number(a.entry.done) - Number(b.entry.done) || a.idx - b.idx)
+      .map(({ entry }) => entry);
     grid.innerHTML = entries.length
       ? entries
           .map(
@@ -5255,18 +5259,8 @@ window.MIDWAY_ANTIQUES_DATA = {"meta":{"title":"迷乱奇境 · 英雄池与推�
     else if (kind === 'antique') toggleCrafted(id);
     else if (kind === 'souvenir') toggleSouvenirCollected(id);
     else return;
-    const done =
-      kind === 'hero-owned'
-        ? isHeroPurchased(id)
-        : kind === 'hero-n5'
-          ? isHeroN5Cleared(id)
-          : kind === 'antique'
-            ? isCrafted(id)
-            : isSouvenirCollected(id);
-    btn.classList.toggle('is-done', done);
-    btn.setAttribute('aria-checked', String(done));
-    btn.title = done ? '点击取消完成标记' : '点击标记为已完成';
     updateCollectionModalMeta();
+    renderCollectionGrid();
   }
 
   function closeModal() {
