@@ -3344,7 +3344,7 @@ button {
             <div class="progress-stats collection-stats">
               <div class="progress-stat">
                 <span class="stat-label">英雄 · 已拥有</span>
-                <strong class="stat-value"><span id="heroBoughtCount">0</span> / <span id="heroTotalCount">31</span></strong>
+                <strong class="stat-value"><span id="heroBoughtCount">0</span> / <span id="heroTotalCount">22</span></strong>
               </div>
               <div class="progress-stat">
                 <span class="stat-label">英雄 · 已过N5</span>
@@ -3455,6 +3455,8 @@ window.MIDWAY_ANTIQUES_DATA = {"meta":{"title":"迷乱奇境 · 英雄池与推�
   );
   const OBTAINABLE_SOUVENIR_IDS = new Set(OBTAINABLE_SOUVENIRS.map((sv) => sv.id));
   const FREE_HERO_IDS = DATA.heroes.filter((h) => h.unlock && h.unlock.type === 'free').map((h) => h.id);
+  const FREE_HERO_ID_SET = new Set(FREE_HERO_IDS);
+  const PAID_HEROES = DATA.heroes.filter((h) => !FREE_HERO_ID_SET.has(h.id));
   const ATTR_ORDER = { str: 0, agi: 1, int: 2, all: 3 };
   const AUG_TIER_NAMES = ['普通', '罕见', '稀有', '传说'];
 
@@ -4292,9 +4294,13 @@ window.MIDWAY_ANTIQUES_DATA = {"meta":{"title":"迷乱奇境 · 英雄池与推�
   }
 
   // Header
+  function countPaidOwnedHeroes() {
+    return state.purchasedHeroes.filter((id) => !FREE_HERO_ID_SET.has(id)).length;
+  }
+
   function renderHeader() {
-    document.getElementById('heroBoughtCount').textContent = String(state.purchasedHeroes.length);
-    document.getElementById('heroTotalCount').textContent = String(DATA.heroes.length);
+    document.getElementById('heroBoughtCount').textContent = String(countPaidOwnedHeroes());
+    document.getElementById('heroTotalCount').textContent = String(PAID_HEROES.length);
     document.getElementById('n5ClearedCount').textContent = String(state.n5ClearedHeroes.length);
     document.getElementById('n5TotalCount').textContent = String(DATA.heroes.length);
 
@@ -5121,7 +5127,7 @@ window.MIDWAY_ANTIQUES_DATA = {"meta":{"title":"迷乱奇境 · 英雄池与推�
   ];
 
   function collectionTabCountText(tab) {
-    if (tab === 'owned') return `${state.purchasedHeroes.length} / ${DATA.heroes.length}`;
+    if (tab === 'owned') return `${countPaidOwnedHeroes()} / ${PAID_HEROES.length}`;
     if (tab === 'n5') return `${state.n5ClearedHeroes.length} / ${DATA.heroes.length}`;
     if (tab === 'crafted') {
       const done = ACHIEVEMENT_ANTIQUES.filter((item) => isCrafted(item.id)).length;
@@ -5132,20 +5138,27 @@ window.MIDWAY_ANTIQUES_DATA = {"meta":{"title":"迷乱奇境 · 英雄池与推�
   }
 
   function getCollectionEntries(tab) {
-    if (tab === 'owned' || tab === 'n5') {
-      return DATA.heroes.map((hero) => {
-        const isFree = Boolean(hero.unlock && hero.unlock.type === 'free');
-        const done = tab === 'owned' ? isHeroPurchased(hero.id) || isFree : isHeroN5Cleared(hero.id);
-        return {
-          kind: tab === 'owned' ? 'hero-owned' : 'hero-n5',
-          id: hero.id,
-          name: hero.name,
-          icon: hero.icon,
-          done,
-          locked: tab === 'owned' && isFree,
-          title: tab === 'owned' && isFree ? '初始免费英雄，默认拥有' : '',
-        };
-      });
+    if (tab === 'owned') {
+      return PAID_HEROES.map((hero) => ({
+        kind: 'hero-owned',
+        id: hero.id,
+        name: hero.name,
+        icon: hero.icon,
+        done: isHeroPurchased(hero.id),
+        locked: false,
+        title: '',
+      }));
+    }
+    if (tab === 'n5') {
+      return DATA.heroes.map((hero) => ({
+        kind: 'hero-n5',
+        id: hero.id,
+        name: hero.name,
+        icon: hero.icon,
+        done: isHeroN5Cleared(hero.id),
+        locked: false,
+        title: '',
+      }));
     }
     if (tab === 'crafted') {
       return ACHIEVEMENT_ANTIQUES.map((item) => ({
@@ -5200,7 +5213,7 @@ window.MIDWAY_ANTIQUES_DATA = {"meta":{"title":"迷乱奇境 · 英雄池与推�
       collectionTab === 'crafted'
         ? '成就目标 22 件，以下 26 件均可计入（含臂甲）'
         : collectionTab === 'owned'
-          ? '点击开关切换拥有状态（免费英雄默认拥有）'
+          ? '点击开关切换拥有状态（仅统计付费英雄，共 22 位）'
           : '点击卡片开关切换是否完成';
     document.getElementById('modalTitle').textContent = '成就收集管理';
     document.getElementById('modalBody').innerHTML = `
